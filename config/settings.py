@@ -6,8 +6,11 @@ key_file = BASE_DIR / ".secret_key"
 if not key_file.exists():
     key_file.write_text(get_random_secret_key())
 SECRET_KEY = os.getenv("SECRET_KEY") or key_file.read_text()
-DEBUG = os.getenv("DEBUG", "1") == "1"
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "127.0.0.1,localhost").split(",")
+DEBUG = os.getenv("DEBUG", "0") == "1"
+ALLOWED_HOSTS = os.getenv(
+    "ALLOWED_HOSTS",
+    "127.0.0.1,localhost,anju-journal.onrender.com"
+).split(",")
 INSTALLED_APPS = ["django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
     "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles", "journal"]
 MIDDLEWARE = [
