@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>The 2027 Archive</h1>{% for g in done %}<p class="hand">🏆 {{ g.title }}, achieved {{ g.achieved_on|date:"j M Y" }}</p>{% endfor %}
+{% for e in entries %}{% include "entry.html" %}{% empty %}<p class="hand">Your transformation starts with one entry.</p>{% endfor %}{% endblock %}

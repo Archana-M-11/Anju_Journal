@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<h1>No More Overthinking</h1>{% for title, qs in chapters %}<h2>Chapter 0{{ forloop.counter }}: {{ title }}</h2><ul>{% for q in qs %}<li>{{ q }}</li>{% endfor %}</ul>{% endfor %}{% endblock %}

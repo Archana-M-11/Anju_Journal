@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>Anju's 2027 Journal</h1><q>From quiet, I rise.</q>
+<form method="post">{% csrf_token %}{{ form.as_p }}<button>Open my diary</button></form>{% endblock %}

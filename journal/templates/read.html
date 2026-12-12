@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block body %}<h1>Read This, Anju</h1><p class="quote" style="font-size:2.2rem">{{ big }}</p>
+<p style="text-align:center"><a href="">Show me another</a></p><ul>{% for r in reminders %}<li>{{ r }}</li>{% endfor %}</ul>{% endblock %}

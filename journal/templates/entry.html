@@ -1,0 +1,2 @@
+<div class="row"><small>{{ e.get_kind_display }}, {{ e.created|date:"j M Y" }}</small>
+{% if e.sealed %}<p class="hand">Sealed until {{ e.open_on|date:"j M Y" }} 💌</p>{% else %}<div class="entry">{{ e.text }}</div>{% if e.photo %}<img src="{% url 'photo' e.pk %}" alt="">{% endif %}{% endif %}<form method="post" action="{% url 'delete' 'entry' e.pk %}" onsubmit="return confirm('Delete this?')">{% csrf_token %}<button>Delete</button></form></div>

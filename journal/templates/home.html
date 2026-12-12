@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block body %}<h1>This year, Anju</h1><p class="quote">Get out of your comfort zone. You can do it, baby.</p>
+<div class="flex" style="justify-content:center">{% for g in dreams %}<a href="{% url 'goals' %}"><button type="button" {% if g.status == "done" %}class="on"{% endif %}>{{ g.title }}</button></a>{% endfor %}</div>
+<h2>A letter for 2027 Anju</h2><img src="{% url 'pic' 'anju' %}" alt="Anjali" style="max-height:360px;border:10px solid #fff;box-shadow:0 6px 20px #0003;transform:rotate(-2deg)">
+<div class="hand">
+<p><b>A letter to my future self · 2027</b></p>
+<p>Dear Anjali Mohanan,</p>
+<p>This is your year. Now prove it to yourself.</p>
+<p>Listen, girl.</p>
+<p>Enough overthinking. Enough waiting for the perfect moment. Enough worrying about what people might say.</p>
+<p>You have dreams. Big ones. And nobody is going to achieve them for you.</p>
+<p>You can start from scratch. You can make mistakes. You can fail, learn, cry, restart and try again. But you cannot give up on yourself.</p>
+<p>Get out of that comfort zone. Post the reel. Record the video. Take the stage. Go for that award. Work on your confidence. Protect your peace. Take care of yourself.</p>
+<p>Let people talk. Let them misunderstand. Let them underestimate you. You have nothing to prove through arguments. Let your actions speak.</p>
+<p>2027 is your baby, Anju.</p>
+<p>This is the year you stop dreaming about becoming someone and start becoming her.</p>
+<p><b>One promise: I will not abandon myself halfway.</b></p>
+<p>With love,<br>Your future self, Anjali ❤️</p>
+</div>
+<h2>A small note from your sister</h2><p class="hand" style="text-align:center">I believe in you, even on the days you don't. I'm clapping first and loudest.<br>With love, Archu ❤️</p>
+<h2>Today's things</h2><p class="quote">{% if days %}{{ days }} days until 2027. Start anyway.{% else %}It's 2027. Go, Anju.{% endif %}</p>
+{% for t in tasks %}<form class="row" method="post" action="{% url 'toggle' t.pk %}">{% csrf_token %}<button {% if t.done %}class="on"{% endif %}>✓</button> <span class="hand {% if t.done %}done{% endif %}">{{ t.text }}</span></form><form method="post" action="{% url 'delete' 'task' t.pk %}" onsubmit="return confirm('Delete this?')">{% csrf_token %}<button>Delete</button></form>{% endfor %}
+<form method="post" class="flex">{% csrf_token %}<input name="text" maxlength="150" placeholder="One thing I will do today" required><button>Add</button></form>{% endblock %}
